@@ -6,8 +6,11 @@ vim.keymap.set('n', '<leader>w', ':set wrap!<CR>', { desc = "toggle wrap lines" 
 vim.keymap.set('n', '<leader>sv', ':vsplit | terminal<CR>', { desc = "open virtical terminal" })
 vim.keymap.set('n', '<leader>sh', ':split | terminal<CR>', { desc = "open horizantal terminal" })
 vim.keymap.set('n', '<leader>ai', function()
+    vim.cmd("set splitbelow")
+    vim.opt.splitbelow = true
     vim.cmd("split | terminal claude")
     vim.cmd("startinsert")
+    vim.cmd("set nosplitbelow")
 end, { desc = "open Claude Code in horizontal split" })
 -- vim.keymap.set("n", "<leader>pv", vim.cmd.Ex, { desc = "Exit to file tree :Ex" })
 vim.keymap.set("n", "<leader>pv", ":Oil<CR>", { desc = "Exit to file tree :Ex" })
