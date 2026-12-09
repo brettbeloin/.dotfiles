@@ -43,6 +43,8 @@ vim.pack.add({
     gh("folke/noice.nvim"),
     gh("MunifTanjim/nui.nvim"),
     gh("rcarriga/nvim-notify"),
+    gh("lukas-reineke/indent-blankline.nvim"),
+    gh("zyudneko/indent-rainbowline.nvim"),
 
     -- gh("tpope/vim-fugitive"),
     -- table imports

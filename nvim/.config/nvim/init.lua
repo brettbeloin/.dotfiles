@@ -25,6 +25,7 @@ vim.schedule(function()
     require("config.plugins.nvim-tree")
     require("config.plugins.dap")
     require("config.plugins.noice")
+    require("config.plugins.indent-blankline")
     -- integrations
     require("config.integrations.conform")
     require("config.integrations.lint")
