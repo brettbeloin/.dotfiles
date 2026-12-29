@@ -15,8 +15,8 @@ alias vim='nvim'
 alias gEmacs='emacsclient -c -a "nvim"'
 alias tEmacs='emacsclient -t -a "nvim"'
 alias df="df -h"
-alias poweroff="sudo systemctl poweroff"
-alias reboot="sudo systemctl reboot"
+alias poweroff="loginctl poweroff"
+alias reboot="loginctl reboot"
 alias lsblk="lsblk -lf"
 alias ls="ls -Ax --color=auto"
 alias ll="ls -lAh --color=auto"
