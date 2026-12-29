@@ -1,6 +1,6 @@
 * {
     border: none;
-    font-family: "JetBrainsMono Nerd Font Mono", Noto Sans;
+    font-family: "JetBrainsMono Nerd Font Propo", "Noto Sans", "Noto Color Emoji";
     font-size: 16px;
     padding: 2.5px 0px 2.5px 0px;
     color: #ffffff;
@@ -25,6 +25,6 @@
     color: #ffffff;
 }
 #custom-notification {
-    font-family: "NotoSansMono Nerd Font";
+    font-family: "JetBrainsMono Nerd Font Propo", "Noto Color Emoji";
     padding: 0 10px;
 }
