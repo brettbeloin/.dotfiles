@@ -45,10 +45,13 @@ vim.pack.add({
     gh("rcarriga/nvim-notify"),
     gh("lukas-reineke/indent-blankline.nvim"),
     gh("zyudneko/indent-rainbowline.nvim"),
+    gh("leoluz/nvim-dap-go"),
+    gh("mfussenegger/nvim-dap-python"),
+    gh("nvim-java/nvim-java"),
 
     -- gh("tpope/vim-fugitive"),
     -- table imports
-    { src = gh("nvim-treesitter/nvim-treesitter"), version = 'main' },
+        { src = gh("nvim-treesitter/nvim-treesitter"), version = 'main' },
     {
         src = gh("nvim-telescope/telescope-fzf-native.nvim"),
         hooks = {
