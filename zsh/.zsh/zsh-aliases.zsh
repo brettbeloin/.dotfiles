@@ -36,6 +36,11 @@ alias search="pacman -Ss"
 alias vcpkg="~/vcpkg/vcpkg "
 alias open="xdg-open"
 alias data="fastfetch"
+alias dicker="docker"
+
+phone() {
+    ssh -p 8022 u0_a466@"$1"
+}
 
 # Toggle the compose project in the current directory: down if running, up otherwise.
 # unalias composeUp 2>/dev/null
