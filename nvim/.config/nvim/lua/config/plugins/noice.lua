@@ -23,4 +23,14 @@ require("noice").setup({
         long_message_to_split = true,
         lsp_doc_border = false,
     },
+    routes = {
+        -- show the output of :!cmd in a split (noice has no default route for these)
+        {
+            view = "split",
+            filter = {
+                event = "msg_show",
+                kind = { "shell_out", "shell_err", "shell_ret" },
+            },
+        },
+    },
 })
