@@ -229,14 +229,14 @@ dap.configurations.cs = {
     },
 }
 
--- vscode-js-debug (mason: js-debug-adapter) handles both node and chrome
+-- vscode-js-debug (AUR: vscode-js-debug, runs as dapDebugServer.js) handles both node and chrome
 for _, adapter in ipairs({ "pwa-node", "pwa-chrome" }) do
     dap.adapters[adapter] = {
         type = "server",
         host = "localhost",
         port = "${port}",
         executable = {
-            command = "js-debug-adapter",
+            command = "dapDebugServer.js",
             args = { "${port}" },
         },
     }
