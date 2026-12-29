@@ -42,8 +42,8 @@ brew install lua-language-server
 
 # Install Go
 echo "Installing Go..."
-if ! command -v go &> /dev/null; then
-    if [ "$DISTRO" = "arch" ] || [ "$DISTRO" = "cachyos" ]; then
+if ! command -v go &>/dev/null; then
+    if [ "$DISTRO" = "arch" ] || [ "$DISTRO" = "cachyos" ] || [ "$DISTRO" = "artix"]; then
         sudo pacman -S --noconfirm go
     elif [ "$DISTRO" = "debian" ] || [ "$DISTRO" = "ubuntu" ]; then
         sudo apt install -y golang-go
@@ -60,7 +60,7 @@ go install github.com/golangci/golangci-lint/cmd/golangci-lint@latest
 
 # Install Rust and rust-analyzer
 echo "Installing Rust..."
-if ! command -v cargo &> /dev/null; then
+if ! command -v cargo &>/dev/null; then
     curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
     source "$HOME/.cargo/env"
 fi
@@ -88,9 +88,9 @@ fi
 
 # Install jdtls
 echo "Installing JDTLS..."
-if ! command -v jdtls &> /dev/null; then
+if ! command -v jdtls &>/dev/null; then
     if [ "$DISTRO" = "arch" ] || [ "$DISTRO" = "cachyos" ]; then
-        if command -v yay &> /dev/null; then
+        if command -v yay &>/dev/null; then
             yay -S --noconfirm jdtls
         else
             echo "yay not found. Install with: yay -S jdtls"
@@ -98,7 +98,7 @@ if ! command -v jdtls &> /dev/null; then
     else
         JDTLS_VERSION="1.36.0"
         JDTLS_URL="https://github.com/eclipse/eclipse.jdt.ls/releases/download/v${JDTLS_VERSION}/jdtls-${JDTLS_VERSION}-202406271336.tar.gz"
-        
+
         echo "Downloading JDTLS from $JDTLS_URL..."
         if curl -L "$JDTLS_URL" -o /tmp/jdtls.tar.gz; then
             sudo mkdir -p /opt/jdtls
