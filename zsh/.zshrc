@@ -20,7 +20,11 @@
 #-----------------------------------------------------------------------#
 
 # Oh My Zsh (loaded early so the settings below override its defaults)
-export ZSH="$HOME/.oh-my-zsh"
+# oh-my-zsh-git (pacman) installs to /usr/share; cache and custom dirs must be user-writable
+export ZSH="/usr/share/oh-my-zsh"
+export ZSH_CACHE_DIR="$HOME/.cache/oh-my-zsh"
+export ZSH_CUSTOM="$HOME/.config/oh-my-zsh"
+[[ -d $ZSH_CACHE_DIR/completions ]] || mkdir -p "$ZSH_CACHE_DIR/completions" "$ZSH_CUSTOM"/{plugins,themes}
 ZSH_THEME="blinks"
 plugins=(git)
 DISABLE_AUTO_TITLE="true" # keep the custom precmd terminal title below
@@ -60,7 +64,7 @@ if [[ "$os_id" == "cachyos" ]]; then
     source /usr/share/wikiman/widgets/widget.zsh
 
     export XCURSOR_SIZE=24
-elif [[ "$os_id" == "arch" ]]; then
+elif [[ "$os_id" == "arch" || "$os_id" == "artix" ]]; then
     alias debian="distrobox enter debian"
 
     # if test -f ~/.config/tmux/setup/setup.sh
@@ -111,7 +115,7 @@ export PATH="/home/linuxbrew/.linuxbrew/bin/lua-language-server:$PATH"
 eval "$(zoxide init zsh)"
 source <(fzf --zsh)
 
-eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv zsh)"
+[[ -x /home/linuxbrew/.linuxbrew/bin/brew ]] && eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv zsh)"
 
 if [[ -o interactive ]]; then
     # set the terminal title to the current directory
@@ -121,5 +125,9 @@ fi
 
 # : ${GHCUP_INSTALL_BASE_PREFIX:=$HOME}; export PATH="$HOME/.cabal/bin:/home/brett/.ghcup/bin:$PATH" # ghcup-env
 
-source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+# pacman: zsh-autosuggestions zsh-syntax-highlighting (syntax-highlighting must stay last)
+ZSH_AUTOSUGGEST_STRATEGY=(history completion)
+for plugin in zsh-autosuggestions zsh-syntax-highlighting; do
+    [[ -r /usr/share/zsh/plugins/$plugin/$plugin.zsh ]] && source /usr/share/zsh/plugins/$plugin/$plugin.zsh
+done
+unset plugin
