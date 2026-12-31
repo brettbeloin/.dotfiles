@@ -11,6 +11,7 @@ vim.schedule(function()
     require("config.editor.terminal")
     require("config.editor.build")
     require("config.editor.fold")
+    require("config.editor.colorTheme")
     -- plugins
     require("config.plugins.harpoon")
     require("config.plugins.telescope")

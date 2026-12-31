@@ -21,4 +21,4 @@ vim.opt.spelllang = { "en_us" }
 -- })
 --
 -- Colorscheme
-vim.cmd.colorscheme("everforest")
+-- vim.cmd.colorscheme("everforest")

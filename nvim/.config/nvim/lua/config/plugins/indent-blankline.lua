@@ -51,9 +51,24 @@ local opts = {
     },
 }
 
+-- indent-rainbowline blends its tints into Normal's background, and falls back
+-- to black when that is unset (transparent background). So blend the tints here
+-- against the terminal's background, and hand the plugin finished colors.
+local base_bg = 0x292c33 -- kitty background (kitty/current-theme.conf)
+local tint = 0.10 -- how strong the rainbow is (0 = invisible, 1 = opaque)
+
+local function blend(color)
+    local result = 0
+    for _, shift in ipairs({ 16, 8, 0 }) do
+        local fg = bit.band(bit.rshift(color, shift), 0xff)
+        local bg = bit.band(bit.rshift(base_bg, shift), 0xff)
+        result = result * 256 + math.floor(fg * tint + bg * (1 - tint) + 0.5)
+    end
+    return result
+end
+
 require("ibl").setup(require("indent-rainbowline").make_opts(opts, {
-    -- How strongly the rainbow tints the background (0 = invisible, 1 = opaque)
-    color_transparency = 0.10,
+    color_transparency = 1, -- already blended above
     -- Everforest accent colors: yellow, green, aqua, blue, purple
-    colors = { 0xdbbc7f, 0xa7c080, 0x83c092, 0x7fbbb3, 0xd699b6 },
+    colors = vim.tbl_map(blend, { 0xdbbc7f, 0xa7c080, 0x83c092, 0x7fbbb3, 0xd699b6 }),
 }))
