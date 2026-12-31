@@ -19,4 +19,5 @@ AlignOperands: AlignAfterOperator
 AlignTrailingComments:
   Kind: Always
   OverEmptyLines: 2
-
+# Keep the line breaks you type in macros instead of joining short ones
+SkipMacroDefinitionBody: true
